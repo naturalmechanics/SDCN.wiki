@@ -62,11 +62,13 @@ A variable can be set as :
 
 ## Range operator
 
-### .. 
+> ### .. 
 
-This is the range operator. This returns an integer range between the operands, both included. The return type is a 1D tensor.
+> This is the range operator. This returns an integer range between the operands, both included. The return type is a 1D tensor.
 
-Example : `1 .. 10` returns `[1 2 3 4 5 6 7 8 9 10]`.
+> Example : `1 .. 10` returns `[1 2 3 4 5 6 7 8 9 10]`.
+
+> Not a bootstrap operator
 
 ## Tensor and Chain Operators 
 
@@ -100,34 +102,53 @@ On tensors, this is slightly different.
 
 TBD
 
-### << 
+> ### << 
 
-Pop front 
+> Pop front 
 
-### >> 
+> ### >> 
 
-Pop back
+> Pop back
 
-### .l 
+> ### .l 
 
-Return last index
+> Return last index
 
-### .> 
+> ### .> 
 
-Push front
+> Push front
 
-### .<
+> ### .<
 
-Push back
+> Push back
+
+> These are not strictly necessary
 
 
 
 ## Logical operators
 
-### && 
+### ,
 
-Logical AND
+Logical OR
 
 ### ` (backtick)
 
 Logical NOT
+
+### \ Logical AND
+
+## Comparison operators 
+
+### =
+
+Equals
+
+### >
+
+Greater Than
+
+### <
+
+Lesser Than
+
