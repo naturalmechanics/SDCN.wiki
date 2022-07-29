@@ -129,7 +129,7 @@ A tensor can have multiple tensors as its singleton elements. Example :
       ]
 ] ;`
 
-The tensors inside the parent tensor dies not have to be of the same size.
+The tensors inside the parent tensor does not have to be of the same size.
 
 **There are also other types, that we will review in [types part two](SDEN-VARIABLE-TYPE-SYSTEM-TWO).**
 
