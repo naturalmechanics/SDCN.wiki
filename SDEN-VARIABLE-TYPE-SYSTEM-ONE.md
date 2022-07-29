@@ -12,6 +12,15 @@ Boolean values are written in all caps.
 * `TRUE`
 * `FALSE`
 
+To declare and initialize a boolean, the following is used:
+
+* `VARNAME : TRUE; `
+
+or 
+
+* `VARNAME : FALSE; `
+
+
 ## Numerical 
 
 Any character string made of only decimal point (`.`), the negation operator, the plus sign and numbers is a numerical. 
@@ -32,11 +41,21 @@ Currently, engineering notation, such as `24.642e5 = 24.642 × 10^5` is not supp
 
 Efficient storage (such as single precision or double precision) is done automatically by the compiler / interpreter.
 
-## Native minimal array
+Two declare and initialize a variable, do : 
 
-A native minimal array is a collection of natively supported symbols. In a binary digital computer this will be bits.
+* `VARNAME : 235.79;`
 
-Native minimal arrays are delimited by `| |`.
+or 
+
+* `varname : - 3453;`
+
+The white space around - is ignored.
+
+## Native minimal chain
+
+A native minimal chain is a collection of natively supported symbols. In a binary digital computer this will be bits.
+
+Native minimal chains are delimited by `| |`.
 
 Example : 
 
@@ -46,8 +65,10 @@ In a ternary computer, it will be able to accept symbols responsible for the thr
 
 However writing `|00112200|` in a binary computer would fail.
 
+The proper storage of such chains is left to the compiler. If, for example, there are 9 bits, then properly distributing them to two bytes is the compiler's job.
+
 ## Verbatim 
-Any valid array UTF16 characters is a verbatim. Verbatims are enclosed by `""`.
+Any valid chain of UTF16 characters is a verbatim. Verbatims are enclosed by `""`.
 
 Example : 
 
@@ -57,6 +78,8 @@ Inside a verbatim, `|` acts as an escape.
 
 * `|"` is an escaped double quote.
 * `||` is an escaped escape character.
+
+A single | charachter inside a verbatim will cause failure. 
 
 Verbatims can contain new lines and other white spaces.
 
@@ -75,6 +98,8 @@ A single charachter is also a verbatim.
 The best way of storing verbatims are left to the compiler / interpreter.
 
 ## Tensor
+
+Every other type can be placed inside a tensor. 
 
 
 **There are also other types, that we will review in [types part two](SDEN-VARIABLE-TYPE-SYSTEM-TWO).**
