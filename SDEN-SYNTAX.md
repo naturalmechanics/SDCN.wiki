@@ -8,7 +8,7 @@ The basic syntax is of form :
 Any white space around the semicolon is ignored. So these are equivalent: 
 
 *  `INSTRUCTION ;`
-*  `INSTRUCTION      ;   `
+*  `INSTRUCTION    &nbsp; &nbsp; &nbsp;  ;   `
 *  `INSTRUCTION 
          ;`
 
