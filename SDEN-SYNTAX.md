@@ -30,5 +30,7 @@ To initialize with a value, the following is used :
 
 `VARIABLE NAME : VALUE ;`
 
+All whitespace around the colon (`:`) is ignored.
+
 Complex variables such as mathematical objects, and objects will be described later. 
 
