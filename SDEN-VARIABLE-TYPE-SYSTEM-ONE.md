@@ -74,6 +74,9 @@ A single charachter is also a verbatim.
 
 The best way of storing verbatims are left to the compiler / interpreter.
 
+## Tensor
+
+
 **There are also other types, that we will review in [types part two](SDEN-VARIABLE-TYPE-SYSTEM-TWO).**
 
 ## Type bootstraping
