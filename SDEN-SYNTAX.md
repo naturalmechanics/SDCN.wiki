@@ -34,3 +34,4 @@ All whitespace around the colon (`:`) is ignored.
 
 Complex variables such as mathematical objects, and objects will be described later. 
 
+Variable names are case sensitive. We have used variable names as upper case, but they don't have to be. 
