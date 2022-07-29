@@ -62,10 +62,11 @@ Verbatims can contain new lines and other white spaces.
 
 So this is a valid verbatim : 
 
-* `" first line 
-Ğřeþñý
-         Last line"`
+* `" first line newline
+Ğřeþñý newline
+  newline tab tab tab  Last line"`
 
+Again, `newline` and `tab` are place holders, because github does not display those properly.
 
 The white spaces are treated verbatim.
 
@@ -77,7 +78,7 @@ The best way of storing verbatims are left to the compiler / interpreter.
 
 ## Type bootstraping
 
-The following methods are implemented by the compiler so that the types can be understood by the machine it is being used on.
+The following methods are implemented by the compiler so that the types can be understood by the machine it is being used on. It is the minimal set of methods related to types needed to implement other methods.
 
 ### TYPE
 
