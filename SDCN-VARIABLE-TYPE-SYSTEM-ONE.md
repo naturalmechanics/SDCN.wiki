@@ -133,11 +133,12 @@ The tensors inside the parent tensor does not have to be of the same size.
 
 **There are also other types, that we will review in [types part two](SDEN-VARIABLE-TYPE-SYSTEM-TWO).**
 
-## Type bootstraping
+Type bootstraping
+=================
 
 The following methods are implemented by the compiler so that the types can be understood by the machine it is being used on. It is the minimal set of methods related to types needed to implement other methods.
 
-### TYPE
+## TYPE
 
 Returns the type of a variable. 
 
@@ -149,7 +150,7 @@ The returns are :
 4. `VERBATIM` for verbatim
 5. `TENSOR` for tensors
 
-### ALLOWEDSYMBOLS
+## ALLOWEDSYMBOLS
 
 This will return a set of allowed symbols for an allowed type. 
 
@@ -159,7 +160,7 @@ If a computer for example implements square root of -1 in hardware level, then i
 
 For native minimal arrays, it returns the set of symbols allowed. For example, for digital binary, it will return `01`
 
-### DEFAULTVALUE
+## DEFAULTVALUE
 
 Returns the default value for each type.
 
@@ -168,15 +169,17 @@ Returns the default value for each type.
 * For `VERBATIM` it's `""` or empty string
 * For `NATIVE MINIMAL CHAIN` it's the lowest value digit. For example, in binary, it's 0. In balanced ternary, it's the symbol for -1.
 
-### LENGTH
+Return type is a verbatim.
+
+## LENGTH
 
 Returns the length of a chain, or the size of a tensor along the first dimension.
 
-### SIZE
+## SIZE
 
 Returns the full size of a tensor, as a tensor. If the tensor is not a perfect hypercube, then the minimal hypercube spanning the tensor is returned.
 
-### DIMENSION 
+## DIMENSION 
 
 Returns the dimension of the tensor.
 
