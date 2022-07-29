@@ -58,8 +58,15 @@ It is suggested to enclose all mathematical operations in `()` anyway.
 
 A variable can be set as : 
 
-* `varname : 3 + 5 * (5 % 2 / 1)`
+* `varname : 3 + 5 * (15 / 3 % 2)` . This sets the variable to `8`.
 
+## Range operator
+
+### .. 
+
+This is the range operator. This returns an integer range between the operands, both included. The return type is a 1D tensor.
+
+Example : `1 .. 10` returns `[1 2 3 4 5 6 7 8 9 10]`.
 
 ## Tensor and Chain Operators 
 
@@ -81,3 +88,46 @@ Applying on a tensor, it adds the new objects along the final axis. Size is disr
 * `[ [ 1 2 3 ] [ 4 5 6 ] ] & [ [7 8 9] [10 11 12]] = [ [ 1 2 3] [4 5 6] [ 7 8 9] [10 11 12] ]` : concat along axis 2
 * `[ [ [ 1 2 1] [3 4 1]] [[ 5 6 1] [7 8 1]] ] & [9 10 1] = [ [ [ 1 2 1] [3 4 1]] [[ 5 6 1] [7 8 1]] [[9 10]]] ` : second operand elevated to 3 dimension and concatenated along axis 3. It is equivalent to `[ [ [ 1 2 1] [3 4 1]] [[ 5 6 1] [7 8 1]] ] & [ [ [9 10 1] ] ] `
 
+### $
+
+This is the slice operator. This returns a subset of a chain or a tensor. The first element is at index `0`.
+
+On chains, `CHAINVAR $ {index}` will return the element in space.  Example : `|0011|` $ {2} = 1`.
+
+On chains, `CHAINVAR $ {start .. end}` will return the subchain between start and end. Example `"abcdefgh" $ {2..4} = "cde"`.
+
+On tensors, this is slightly different. 
+
+TBD
+
+### << 
+
+Pop front 
+
+### >> 
+
+Pop back
+
+### .l 
+
+Return last index
+
+### .> 
+
+Push front
+
+### .<
+
+Push back
+
+
+
+## Logical operators
+
+### && 
+
+Logical AND
+
+### ` (backtick)
+
+Logical NOT
