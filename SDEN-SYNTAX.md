@@ -8,11 +8,13 @@ The basic syntax is of form :
 Any white space around the semicolon is ignored. So these are equivalent: 
 
 *  `INSTRUCTION ;`
-*  `INSTRUCTION    &nbsp; &nbsp; &nbsp;  ;   `
-*  `INSTRUCTION 
+*  `INSTRUCTION  blankspace blankspace blankspace blankspace blankspace ;   `
+*  `INSTRUCTION newline
          ;`
 
-An instruction may consist of multiple words, separated by a space. Multiple spaces and other whitespaces are compressed to a single space.
+An instruction may consist of multiple words, separated by a space. Multiple spaces and other whitespaces are compressed to a single space. 
+
+`blankspace` and `newline` are used as place holders, because github does not preserve these things. 
 
 # Variables
 
