@@ -79,5 +79,5 @@ Applying on a tensor, it adds the new objects along the final axis. Size is disr
 * `[ [ 1 2 3 ] [ 4 5 6 ] ] & [7 8 9] = [ [ 1 2 3] [4 5 6] [ 7 8 9] ]` : concat along axis 2
 * `[ [ 1 2 3 ] [ 4 5 6 ] ] & [7 8 ] = [ [ 1 2 3] [4 5 6] [ 7 8 ] ] ` : concat alone axis 2
 * `[ [ 1 2 3 ] [ 4 5 6 ] ] & [ [7 8 9] [10 11 12]] = [ [ 1 2 3] [4 5 6] [ 7 8 9] [10 11 12] ]` : concat along axis 2
-* `[ [ [ 1 2 1] [3 4 1]] [[ 5 6 1] [7 8 1]] ] & [9 10 1] = [ [ [ 1 2 1] [3 4 1]] [[ 5 6 1] [7 8 1]] [[9 10]]] ` : second operand elevated to 3 dimension and concatenated along axis 3. It is equivalent to [ [ [ 1 2 1] [3 4 1]] [[ 5 6 1] [7 8 1]] ] & [ [ [9 10 1] ] ]`
+* `[ [ [ 1 2 1] [3 4 1]] [[ 5 6 1] [7 8 1]] ] & [9 10 1] = [ [ [ 1 2 1] [3 4 1]] [[ 5 6 1] [7 8 1]] [[9 10]]] ` : second operand elevated to 3 dimension and concatenated along axis 3. It is equivalent to `[ [ [ 1 2 1] [3 4 1]] [[ 5 6 1] [7 8 1]] ] & [ [ [9 10 1] ] ] `
 
