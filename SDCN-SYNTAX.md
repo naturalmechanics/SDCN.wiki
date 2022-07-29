@@ -24,7 +24,10 @@ Variables are declared as
 
 Variables are initialized with their default value, as described in type system.
 
-Any valid utf-16 character can be used in variable name, including white space. 
+Any valid utf-16 character can be used in variable name, including white space - besides for two exceptions.
+
+* Symbols used for operators 
+* Symbols reserved for SDCN program control
 
 To initialize with a value, the following is used : 
 
