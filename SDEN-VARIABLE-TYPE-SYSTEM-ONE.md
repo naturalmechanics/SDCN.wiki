@@ -49,7 +49,7 @@ or
 
 * `varname : - 3453;`
 
-The white space around - is ignored.
+The white space around the `-` sign is ignored.
 
 ## Native minimal chain
 
@@ -101,6 +101,35 @@ The best way of storing verbatims are left to the compiler / interpreter.
 
 Every other type can be placed inside a tensor. 
 
+A tensor is thus a collection of singleton values of other types, or other tensors. 
+
+All elements in a tensor needs to be of the same type. 
+
+Tensors are enclosed by `[]` and each singleton element is separated by a blank space. Additional whitespaces can be used, but will be compressed to single space. 
+
+Example : 
+
+* `booltensor : [TRUE newline FALSE FALSE tab TRUE]; `
+
+Here, `newline` and `tab` and neighbouring blank space will be compressed to a single blank space. So it is equivalent to : 
+
+* `booltensor : [TRUE FALSE FALSE TRUE]; `
+
+A tensor can have multiple tensors as its singleton elements. Example :  
+
+* `booltensor : [ 
+      [   
+          [TRUE TRUE ] 
+          [TRUE TRUE FALSE ]
+      ] 
+      [    
+          [TRUE] 
+          [TRUE TRUE FALSE FALSE]
+          [FALSE TRUE]
+      ]
+] ;`
+
+The tensors inside the parent tensor dies not have to be of the same size.
 
 **There are also other types, that we will review in [types part two](SDEN-VARIABLE-TYPE-SYSTEM-TWO).**
 
@@ -118,6 +147,7 @@ The returns are :
 2. `NUMERICAL` for numerical 
 3. `NATIVE` for native minimal array
 4. `VERBATIM` for verbatim
+5. `TENSOR` for tensors
 
 ### ALLOWEDSYMBOLS
 
@@ -136,6 +166,18 @@ Returns the default value for each type.
 * For `BOOLEAN` it's `FALSE` 
 * For `NUMERICAL` it's `0.0`
 * For `VERBATIM` it's `""` or empty string
-* For `NATIVE MINIMAL ARRAY` it's the lowest value digit. For example, in binary, it's 0. In balanced ternary, it's the symbol for -1.
+* For `NATIVE MINIMAL CHAIN` it's the lowest value digit. For example, in binary, it's 0. In balanced ternary, it's the symbol for -1.
 
+### LENGTH
 
+Returns the length of a chain, or the size of a tensor along the first dimension.
+
+### SIZE
+
+Returns the full size of a tensor, as a tensor. If the tensor is not a perfect hypercube, then the minimal hypercube spanning the tensor is returned.
+
+### DIMENSION 
+
+Returns the dimension of the tensor.
+
+That being said, the exact syntax of calling these methods will be discussed later. 
