@@ -85,15 +85,16 @@ Verbatims can contain new lines and other white spaces.
 
 So this is a valid verbatim : 
 
-* `" first line newline
-Ğřeþñý newline
-  newline tab tab tab  Last line"`
-
-Again, `newline` and `tab` are place holders, because github does not display those properly.
+*     " first line 
+      Ğřeþñý
+      
+                           Last line"`
 
 The white spaces are treated verbatim.
 
-A single charachter is also a verbatim. 
+A single character is also a verbatim. Example :  
+
+* `var : "g";`
 
 The best way of storing verbatims are left to the compiler / interpreter.
 
@@ -118,17 +119,17 @@ Here, `newline` and `tab` and neighboring blank space will be compressed to a si
 
 A tensor can have multiple tensors as its singleton elements. Example :  
 
-* `booltensor : [ 
-      [   
-          [TRUE TRUE ] 
-          [TRUE TRUE FALSE ]
-      ] 
-      [    
-          [TRUE] 
-          [TRUE TRUE FALSE FALSE]
-          [FALSE TRUE]
-      ]
-] ;`
+*     booltensor : [ 
+          [   
+              [TRUE TRUE ] 
+              [TRUE TRUE FALSE ]
+          ] 
+          [    
+              [TRUE] 
+              [TRUE TRUE FALSE FALSE]
+              [FALSE TRUE]
+          ]
+      ] ;
 
 The tensors inside the parent tensor does not have to be of the same size.
 
