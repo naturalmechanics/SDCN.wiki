@@ -2,8 +2,8 @@
 
 We have mentioned a few things before, such as : 
 
-*    numericVar : - 1893.00281 ;
-     nsyms : numericVar'ALLOWEDSYMBOLS;
+*     numericVar : - 1893.00281 ;
+      nsyms : numericVar'ALLOWEDSYMBOLS;
 
 `nsyms` will contain `+-.0123456789`.
 
@@ -42,8 +42,22 @@ Calling `person'TYPE` returns a tensor :
 
 This raises the question, what exactly are the things like `VERBATIM`, and what makes up the tensor as we see above? This is another type of variable, called label type. They appear as verbatims, or strings when output to stdout. But internally, they are represented by a native minimal chain. All variable names, method names, special commands, special characters, operators, function names, functions, etc are represented by a label type.
 
-A label type can be prefixed by an `@`, followed by a verbatim, without the `"` marks. For example : 
+A text based file represents a label with a string, a verbatim. Therefore, dynamically locating a variable would require manipulation of verbatimes, and then converting them so that the compiler/ interpreter can recognize them as a variable label.
+
+If a different method were to be followed to declare variables, such as, say, a binary chain, then we'd need a method to mark that so that again, the compiler/interpreter would recognize them as a variable name. 
+
+A label type can be prefixed by an `@`, followed by a verbatim, For example : 
 
 
-*   var1 : var3 
+*   var1 : "var";
+    varid : "3";
+    var2 : var1 & varid;
+    var3 : val1;
+    var4 : @ var2;
+
+This converts the content of `var2` ( which is `"var3"`, recognizes due to the presence of the `@` that it should be a variable name, and then extracts the value of that variable and inserts it to `var4`.
+
+
+# More mathematical types
+
 
