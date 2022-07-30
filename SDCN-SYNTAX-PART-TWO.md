@@ -32,21 +32,49 @@ Sub-variables, or attributes are accessed by a `'` (single tick) operator. Decim
 
 Given : 
 
-`Var : { `
-       `some data : value1;`
-       `some more data : value2;`
-      `};`
+    Var : {
+        some data : value1;
+        some more data : value2;
+    };
 
 Using
 
 `Var'{some data}` will return `value1`. 
 
-Since `some data` has a space in it, it is enclosed in `{}`. 
+ Since `some data` has a space in it, it is enclosed in `{}`. 
 
-It'd be possible to use something like : 
+ It'd be possible to use something like : 
 
 `Var'{a command instruction}`. If the command instruction evaluates to `some data` (note: no quotes), it will return `value1` as well.
 
-Note : the space in variable name is experimental. So, this may change in future. 
+ Note : the space in variable name is experimental. So, this may change in future. 
 
- 
+ ## Attributes of Types 
+
+For example, the attributes for types, defined previously, can be called like this : 
+
+    boolvar : FALSE;
+    vtype : boolvar'TYPE;
+
+`vtype` will contain `FALSE` .
+
+    numericVar : - 1893.00281 ;
+    ntype : numericVar'ALLOWEDSYMBOLS;
+
+
+`ntype` will contain `+-.0123456789`.
+
+If a computer for example implements square root of -1 in hardware level, then it will return the symbol for it as well as the rest above.
+
+ # Command syntax
+
+A command is prefixed with a `!`. 
+
+For example, to load a include file (or a module), one uses : 
+
+* `! USE modulename;`
+
+The `!` symbol tells the compiler/interpreter that what follows is a command. 
+
+We will see more uses of the `!` syntax soon. 
+
