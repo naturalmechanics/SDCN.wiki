@@ -22,6 +22,7 @@ and
               };
  
 Calling `person'TYPE` returns a tensor :  
+
         [    [COMPOUND] 
              [
                         [VERBATIM] 
@@ -49,11 +50,11 @@ If a different method were to be followed to declare variables, such as, say, a 
 A label type can be prefixed by an `@`, followed by a verbatim, For example : 
 
 
-*   var1 : "var";
-    varid : "3";
-    var2 : var1 & varid;
-    var3 : val1;
-    var4 : @ var2;
+*    var1 : "var";
+     varid : "3";
+     var2 : var1 & varid;
+     var3 : val1;
+     var4 : @ var2;
 
 This converts the content of `var2` ( which is `"var3"`, recognizes due to the presence of the `@` that it should be a variable name, and then extracts the value of that variable and inserts it to `var4`.
 
