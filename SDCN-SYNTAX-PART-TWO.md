@@ -101,6 +101,7 @@ We could have something like :
 Calling `person'TYPE` can't return one of the types we defined above. This will return a tensor. 
 
 In this case, the tensor is 
+
         [    [COMPOUND] 
              [
                         [VERBATIM] 
