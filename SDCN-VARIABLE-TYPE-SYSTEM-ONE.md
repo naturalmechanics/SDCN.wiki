@@ -88,7 +88,7 @@ So this is a valid verbatim :
 *     " first line 
       Ğřeþñý
       
-                           Last line"`
+                           Last line"
 
 The white spaces are treated verbatim.
 
