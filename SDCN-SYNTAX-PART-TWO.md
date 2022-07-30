@@ -7,8 +7,11 @@ We take a look at more complex methods.
 Variables can be nested. Similar to object oriented programming, attributes and methods can be aggregated. Complex variables are written as follows:
 
 `Var : { `
+
        `some data : value;`
+
        `some more data : value;`
+
       `};`
 
 
@@ -18,13 +21,21 @@ Variables can be nested. Similar to object oriented programming, attributes and 
 Example : 
 
 `Var : { `
+
        `some data : { some other data : `
+
                            `{ even other data : value;`
+
                            `more other data : value; `
+
                            `};`
+
                       `some different data : value;`
+
                      `};`
+
        `some more data : value;`
+
       `};`
 
 Sub-variables, or attributes are accessed by a `'` (single tick) operator. Decimal point is used only for decimal point. Example : 
