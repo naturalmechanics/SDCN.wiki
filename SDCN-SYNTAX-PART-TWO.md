@@ -28,6 +28,9 @@ Example :
         some more data : value;
     };
 
+
+ ## Accessing Attributes  
+
 Sub-variables, or attributes are accessed by a `'` (single tick) operator. Decimal point is used only for decimal point. Example : 
 
 Given : 
@@ -49,7 +52,6 @@ Using
 
  Note : the space in variable name is experimental. So, this may change in future. 
 
- ## Attributes of Types 
 
 For example, the attributes for types, defined previously, can be called like this : 
 
@@ -65,6 +67,40 @@ For example, the attributes for types, defined previously, can be called like th
 `nsyms` will contain `+-.0123456789`.
 
 If a computer for example implements square root of -1 in hardware level, then it will return the symbol for it as well as the rest above.
+
+ ## Setting attributes 
+
+Given : 
+
+        var : { 
+                subvar : value1 ;
+              };
+
+ A consequent statement such as : `var'subvar : value2 ;` would update the value. This would be the same as if the original definition was: 
+        var : { 
+                subvar : value2 ;
+              };
+
+
+ ## Complex Variable Types
+
+We could have something like : 
+
+*      person : { 
+                name : "Some |" fancy |" name " ;
+                age : -99 ;
+                salary :  {
+                  main : {
+                    base   : 1000;
+                    grants :  500;  
+                    };
+                  allowance : 100;
+                };
+              };
+ 
+Calling `person'TYPE` can't return one of the types we defined above. This will return a tensor. 
+
+In this case, the tensor is `[COMPOUND [VERBATIM NUMERICAL [COMPOUND [ [COMPOUND [NUMERICAL NUMERICAL] ] NUMERICAL ] ] ] ]`
 
  # Command syntax
 
