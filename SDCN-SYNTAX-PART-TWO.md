@@ -77,6 +77,7 @@ Given :
               };
 
  A consequent statement such as : `var'subvar : value2 ;` would update the value. This would be the same as if the original definition was: 
+
         var : { 
                 subvar : value2 ;
               };
