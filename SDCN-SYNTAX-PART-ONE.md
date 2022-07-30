@@ -36,7 +36,7 @@ Certain combination for such variable names may create conflict. Such as, the co
 
 will cause the entire definition of TYPE to be re-written during the programs lifetime, and things like : 
 
-*    r : 1;
+*       r : 1;
 
 will cause error, if one wanted to find out the `TYPE` of `r` and expected to receive `NUMERICAL`.  
 
