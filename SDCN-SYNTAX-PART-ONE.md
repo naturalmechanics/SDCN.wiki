@@ -29,6 +29,17 @@ Any valid utf-16 character can be used in variable name, including white space -
 * Symbols used for operators 
 * Symbols reserved for SDCN program control
 
+Certain combination for such variable names may create conflict. Such as, the combination (the "word") `TYPE` is reserved to access a variable type. Defining something as : 
+
+
+* `TYPE : "monkey" ; `
+
+will cause the entire definition of TYPE to be re-written during the programs lifetime, and things like : 
+
+*    r : 1;
+
+will cause error, if one wanted to find out the `TYPE` of `r` and expected to receive `NUMERICAL`.  
+
 To initialize with a value, the following is used : 
 
 `VARIABLE NAME : VALUE ;`
