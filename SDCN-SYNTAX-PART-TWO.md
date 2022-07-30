@@ -59,10 +59,10 @@ For example, the attributes for types, defined previously, can be called like th
 `vtype` will contain `FALSE` .
 
     numericVar : - 1893.00281 ;
-    ntype : numericVar'ALLOWEDSYMBOLS;
+    nsyms : numericVar'ALLOWEDSYMBOLS;
 
 
-`ntype` will contain `+-.0123456789`.
+`nsyms` will contain `+-.0123456789`.
 
 If a computer for example implements square root of -1 in hardware level, then it will return the symbol for it as well as the rest above.
 
