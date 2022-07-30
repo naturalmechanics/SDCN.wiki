@@ -109,9 +109,10 @@ Tensors are enclosed by `[]` and each singleton element is separated by a blank 
 
 Example : 
 
-* `booltensor : [TRUE newline FALSE FALSE tab TRUE]; `
+*     booltensor : [TRUE 
+             FALSE FALSE tab TRUE]; 
 
-Here, `newline` and `tab` and neighbouring blank space will be compressed to a single blank space. So it is equivalent to : 
+Here, `newline` and `tab` and neighboring blank space will be compressed to a single blank space. So it is equivalent to : 
 
 * `booltensor : [TRUE FALSE FALSE TRUE]; `
 
