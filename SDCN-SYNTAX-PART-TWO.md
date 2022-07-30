@@ -6,13 +6,13 @@ We take a look at more complex methods.
 
 Variables can be nested. Similar to object oriented programming, attributes and methods can be aggregated. Complex variables are written as follows:
 
-`Var : { `
-
-       `some data : value;`
-
-       `some more data : value;`
-
-      `};`
+    Var : { 
+    
+        some data : value;
+    
+        some more data : value;
+    
+    };
 
 
 
