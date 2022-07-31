@@ -60,6 +60,20 @@ A label type can be prefixed by an `@`, followed by a verbatim, For example :
 This converts the content of `var2` ( which is `"var3"`, recognizes due to the presence of the `@` that it should be a variable name, and then extracts the value of that variable and inserts it to `var4`.
 
 
-# More mathematical types
+# More Mathematical Types
 
+Using the complex type system, we can define more mathematical types. These are, on a digital computer, secondary types, as they can't natively support these. But on a chaos computer, they may be natively supported. We can define : 
 
+*       set : { 
+             elements : UNDEF;
+            
+        };
+
+or
+
+*        group : { 
+             set : UNDEF ;
+             ops : UNDEF ;
+             funcs   : UNDEF ;
+             unities : UNDEF;
+         }
