@@ -77,3 +77,20 @@ or
              funcs   : UNDEF ;
              unities : UNDEF;
          }
+
+`UNDEF`  simply means that this has not been defined yet. Notice, that is we call `group'TYPE`, it will return a tensor, like the `person` type above. But, if we want it to output `set` or `group`, then `TYPE` sub-variable needs to be defined. So if we had : 
+
+
+*       set : { 
+             elements : UNDEF;
+             TYPE : "MATHEMATICS - SET";
+        };
+
+Then we will have `MATHEMATICS - SET` as output to `set'TYPE`.
+
+
+# Type commands 
+
+We can have the following additional type commands : 
+
+## 
