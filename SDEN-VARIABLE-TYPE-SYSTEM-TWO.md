@@ -57,7 +57,7 @@ A label type can be prefixed by an `@`, followed by a verbatim, For example :
        var4 : @ var2;
 
 
-This converts the content of `var2` ( which is `"var3"`, recognizes due to the presence of the `@` that it should be a variable name, and then extracts the value of that variable and inserts it to `var4`.
+This converts the content of `var2` ( which is `"var3"`), recognizes due to the presence of the `@` that it should be a variable name, and then extracts the value of that variable (`var3`) and inserts it to `var4`.
 
 
 # More Mathematical Types
