@@ -41,7 +41,7 @@ Currently, engineering notation, such as `24.642e5 = 24.642 × 10^5` is not supp
 
 Efficient storage (such as single precision or double precision) is done automatically by the compiler / interpreter.
 
-Two declare and initialize a variable, do : 
+To declare and initialize a variable, do : 
 
 * `VARNAME : 235.79;`
 
@@ -79,7 +79,7 @@ Inside a verbatim, `|` acts as an escape.
 * `|"` is an escaped double quote.
 * `||` is an escaped escape character.
 
-A single | charachter inside a verbatim will cause failure. 
+A single | character inside a verbatim will cause failure. 
 
 Verbatims can contain new lines and other white spaces.
 
