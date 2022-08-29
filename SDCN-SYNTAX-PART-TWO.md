@@ -58,7 +58,7 @@ For example, the attributes for types, defined previously, can be called like th
     boolvar : FALSE;
     vtype : boolvar'TYPE;
 
-`vtype` will contain `FALSE` .
+`vtype` will contain `BOOLEAN` .
 
     numericVar : - 1893.00281 ;
     nsyms : numericVar'ALLOWEDSYMBOLS;
