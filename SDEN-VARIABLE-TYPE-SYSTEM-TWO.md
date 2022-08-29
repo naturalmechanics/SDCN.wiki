@@ -89,8 +89,19 @@ or
 Then we will have `MATHEMATICS - SET` as output to `set'TYPE`.
 
 
-# Type commands 
+# Commands and Syntax Associated with Mathematical Types
 
-We can have the following additional type commands : 
+We can have the following additional commands and Syntax: 
 
-## 
+## Setting Type
+
+Mathematical Types and Complex Types let you explicitly set their types. For example, let : 
+
+*       set : { 
+             elements : UNDEF;
+        };
+
+Then, if we use `set'TYPE : "MATHEMATICS - SET";`, the `type` of `set` will be `"MATHEMATICS - SET";` from here on. The `type` is set by `TYPE` keyword. 
+
+## Type Transience
+
