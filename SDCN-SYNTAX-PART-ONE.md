@@ -47,3 +47,18 @@ All whitespace around the colon (`:`) is ignored.
 Complex variables such as mathematical objects, and objects will be described later. 
 
 Variable names are case sensitive. We have used variable names as upper case, but they don't have to be. 
+
+# Comments
+Comments are given by `~ COMMENT  {;};`. Anything between a `~` sign, and a `;` that is not between balanced number of `{}`, is a comment. 
+
+Hence : 
+
+*        ~ comment comment {comment does not stop here ; {{ nor "{" here; }} } but at the net semicolon ; ` 
+
+is a comment. The first semicolon occurs after a open `{`, so it is not the end of the comment. The second semicolon occurs after two more (so 3 in total) open `{` -s . A further open `{` is enclosed in `""` -s. So It is not considered a open `{`. The third semicolon is preceded by three close `}`-s. So this semicolon will designate the end of a comment. 
+
+Also : 
+
+*        ~ { EVERYTHING GOES HERE " {{{{" MORE STUFF } ;
+
+is a comment.
