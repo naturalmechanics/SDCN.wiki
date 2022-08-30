@@ -125,9 +125,9 @@ We see, that a set is made of elements. In case of a group, the structure may be
 
 etc. Now, notice, that the group elements are not defined, however we defined the generators. In a different example, both elements and generators may be undefined. But let's consider this example here. If we could use this as a template for other variables which should also be S6 groups, then we would not have to redefine `generators` every time. 
 
-This can be done using the `$` operator. It is the structure mixing command. The syntax is: 
+This can be done using the `&&` operator. It is the structure mixing command. The syntax is: 
 
-        A : $ {S6 group} ;
+        A : && {S6 group} ;
 
 This sets `A` as an empty `S6 group`. 
 
@@ -152,7 +152,7 @@ We might even have a set with some elements defined in it. We notice that `S6 Gr
 
 But it'd be easier to do: 
 
-        var1 : $ set {S6 Group} ;
+        var1 : && set {S6 Group} ;
 
 This combines all the data or sub-variable of `set` and all sub-variables of `{S6 Group}`. The operand order does not matter. If there exists a sub-variable of the same name in both, then `UNDEF` is overwritten. In the above example `{S6 Group}'elements` is `UNDEF`. So the final `var1'elements` is overwritten by `set'elements`. If the `{S6 Group}'elements` was defined, and the other `UNDEF`, then `var1'elements` would have been equal to `{S6 Group}'elements`. 
 
@@ -160,15 +160,15 @@ That being said if neither is undefined, then a substitution rule need to be app
 
 ### If the name of the sub-variable is same in both, then we do : 
 
-        var1 : $ set {S6 Group} {substitution rule goes here} ;
+        var1 : && set {S6 Group} {substitution rule goes here} ;
 
 Then, the substitution rules will be followed. 
 
 ### If the name of the sub-variables are different, then we do : 
 
-        var1 : $ set {S6 Group} {substitution rule goes here referring to sub-variable name in set and sub-variable name in S6 group } ;
+        var1 : && set {S6 Group} {substitution rule goes here referring to sub-variable name in set and sub-variable name in S6 group } ;
 
-The substitution rules may not be necessary, if one of the sub-variables is `UNDEF`. Notice, however, we have a block with a (second) `$` symbol. The block is `{$ {sub-variable name in set} {sub-variable name in S6 group} }`. This merges the sub-variable of `set` with a the mentioned sub-variable of `{S6 group}`, and returns under the name of the sub-variable of `set`.
+The substitution rules may not be necessary, if one of the sub-variables is `UNDEF`. Notice, however, we have another block  containing `{substitution rule goes here referring to sub-variable name in set and sub-variable name in S6 group }`. This merges the sub-variable of `set` with a the mentioned sub-variable of `{S6 group}`, and returns under the name of the sub-variable of `set`.
 
 So : 
 
@@ -182,17 +182,17 @@ So :
             inverse : some data;
             composition : some definition; 
         };
-        VAR1 :  $ set {S6 Group} {elements : function of {set'elements} {S6 Group}'components}; };
+        VAR1 :  && set {S6 Group} {elements : function of {set'elements} {S6 Group}'components}; };
 
 will now merge `{set'elements}` and `{{S6 Group}'components} `, respecting the `UNDEF`-s using the funtion. We will refer to this result as `r`. `r` is set to sub-variable `elements` of `var1`. 
 
-We could eliminate the `element:` part. Notice that the first operand to the first `$` is `set`. Everything that remains after removing `set'` (note the single quote) from the first input to the function - in this case just the `element` - is pushed as a sub-variable of `VAR1`, and `r` is assigned to it. That is : `VAR1'elements : r;`. In this case order of input matters, the sub-variable name follows the name of the sub-variable of the first input to the function.
+We could eliminate the `element:` part. Notice that the first operand to the first `&&` is `set`. Everything that remains after removing `set'` (note the single quote) from the first input to the function - in this case just the `element` - is pushed as a sub-variable of `VAR1`, and `r` is assigned to it. That is : `VAR1'elements : r;`. In this case order of input matters, the sub-variable name follows the name of the sub-variable of the first input to the function.
 
 ### Type transience 
 
 If both `set` and `S6 Group` has a `TYPE` defined, with different types, then we will need a substitution rule like above. So we can do : 
 
-        var1 : $ set {S6 Group} {var1'TYPE : command to set type} ;
+        var1 : && set {S6 Group} {var1'TYPE : command to set type} ;
 
 ### More complex merging
 
@@ -218,7 +218,7 @@ Assume variables  :
 
 A merging could look like : 
 
-*          v3 : $ v1 v2 {  $ v1'a v2'b { some function with inputs v1'a'a2 and v2'a'a3  ;} ;} ;
+*          v3 : && v1 v2 {  && v1'a v2'b { some function with inputs v1'a'a2 and v2'a'a3  ;} ;} ;
 
 
 In this case, `some function` will take two inputs and return one output. The inputs, in order, will be `v1'a'a2` and `v2'a'a3`. This will result in : 
@@ -235,7 +235,7 @@ In this case, `some function` will take two inputs and return one output. The in
 
 We can also use a nameless function, and write, for example : 
 
-*          v3 : $ v1 v2 {  $ v1'a v2'b { v1'a'a2 + v2'a'a3 ;} ;} ;
+*          v3 : && v1 v2 {  && v1'a v2'b { v1'a'a2 + v2'a'a3 ;} ;} ;
 
 ## Type Hierarchy 
 
@@ -251,7 +251,7 @@ Every group is also a set, but not every set is a group. However, imagine this d
             inverse : some data;
             composition : some definition; 
         };
-        VAR1 :  $ set {S6 Group} {
+        VAR1 :  && set {S6 Group} {
                                 { function combining {set'elements} {{S6 Group}'components}; } ;
                                 {  [set'TYPE {S6 Group}'TYPE ] ; } 
 
