@@ -118,7 +118,7 @@ We see, that a set is made of elements. In case of a group, the structure may be
              generators : [ 
                   {Definition of generator 1}
                   {Definition of generator 2}
-                          ]
+                          ];
             inverse : some data;
             composition : some definition; 
         };
@@ -139,7 +139,7 @@ We might even have a set with some elements defined in it. We notice that `S6 Gr
              generators : [ 
                   {Definition of generator 1}
                   {Definition of generator 2}
-                          ]
+                          ];
             inverse : some data;
             composition : some definition; 
         };
@@ -166,7 +166,7 @@ Then, the substitution rules will be followed.
 
 ### If the name of the sub-variables are different, then we do : 
 
-        var1 : $ set {S6 Group} {$ {sub-variable name in set} {sub-variable name in S6 group} } {substitution rule goes here} ;
+        var1 : $ set {S6 Group} {substitution rule goes here referring to sub-variable name in set and sub-variable name in S6 group } ;
 
 The substitution rules may not be necessary, if one of the sub-variables is `UNDEF`. Notice, however, we have a block with a (second) `$` symbol. The block is `{$ {sub-variable name in set} {sub-variable name in S6 group} }`. This merges the sub-variable of `set` with a the mentioned sub-variable of `{S6 group}`, and returns under the name of the sub-variable of `set`.
 
@@ -178,13 +178,15 @@ So :
              generators : [ 
                   {Definition of generator 1}
                   {Definition of generator 2}
-                          ]
+                          ];
             inverse : some data;
             composition : some definition; 
         };
-        VAR1 :  $ set {S6 Group} {$ {set'elements} {{S6 Group}'components} }
+        VAR1 :  $ set {S6 Group} {elements : function of {set'elements} {S6 Group}'components}; };
 
-will return merge `{set'elements}` and `{{S6 Group}'components} `, respecting the `UNDEF`-s. We will refer to this result as `r`. Notice that the first operand to the first `$` is `set`. Everything that remains after removing `set'` (note the single quote) - in this case just the `element` - is pushed as a sub-variable of `VAR1`, and `r` is assigned to it. That is : `VAR1'elements : r;`. 
+will now merge `{set'elements}` and `{{S6 Group}'components} `, respecting the `UNDEF`-s using the funtion. We will refer to this result as `r`. `r` is set to sub-variable `elements` of `var1`. 
+
+We could eliminate the `element:` part. Notice that the first operand to the first `$` is `set`. Everything that remains after removing `set'` (note the single quote) from the first input to the function - in this case just the `element` - is pushed as a sub-variable of `VAR1`, and `r` is assigned to it. That is : `VAR1'elements : r;`. In this case order of input matters, the sub-variable name follows the name of the sub-variable of the first input to the function.
 
 ### Type transience 
 
@@ -192,6 +194,68 @@ If both `set` and `S6 Group` has a `TYPE` defined, with different types, then we
 
         var1 : $ set {S6 Group} {var1'TYPE : command to set type} ;
 
-### Type Hierarchy 
+### More complex merging
+
+Assume variables  : 
+
+*         v1 : {
+                a : {
+                        a1:1 ;
+                        a2 : 2;
+                     }; 
+                x :0;
+               };
 
 
+*         v2 : {
+                b : {
+                        a1 : 1 ;
+                        a3 : 3;
+                     }; 
+                y : 9;
+               };
+
+
+A merging could look like : 
+
+*          v3 : $ v1 v2 {  $ v1'a v2'b { some function with inputs v1'a'a2 and v2'a'a3  ;} ;} ;
+
+
+In this case, `some function` will take two inputs and return one output. The inputs, in order, will be `v1'a'a2` and `v2'a'a3`. This will result in : 
+
+           v3 : {
+                   a: {
+                         a1: 1;
+                         a2: output of some function (see above);
+                         a3: 3;
+                      };
+                    x : 0;
+                    y : 9;
+                 };
+
+We can also use a nameless function, and write, for example : 
+
+*          v3 : $ v1 v2 {  $ v1'a v2'b { v1'a'a2 + v2'a'a3 ;} ;} ;
+
+## Type Hierarchy 
+
+Every group is also a set, but not every set is a group. However, imagine this definition: 
+
+        set : { elemenets : [tensor] ; } ;
+        S6 Group : { 
+             components : UNDEF;
+             generators : [ 
+                  {Definition of generator 1}
+                  {Definition of generator 2}
+                          ]
+            inverse : some data;
+            composition : some definition; 
+        };
+        VAR1 :  $ set {S6 Group} {
+                                { function combining {set'elements} {{S6 Group}'components}; } ;
+                                {  [set'TYPE {S6 Group}'TYPE ] ; } 
+
+        }; 
+
+
+So, if were to ask the type of `var1` after the merging, it will be a tensor, with the most elementary type being the first element of it, and rising in complexity hierarchy in every successive element. The tensor elements are thus of `LABEL TYPE`-s expressed in `VERBATIM`-s. 
