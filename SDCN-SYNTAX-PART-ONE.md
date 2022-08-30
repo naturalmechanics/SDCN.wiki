@@ -65,6 +65,12 @@ Also :
 
 is a comment.
 
+For inline comments, everything between a `~` and the next valid instruction termination is considered a comment. That is to say : 
+
+*        A : value ~ description of A and value ;
+
+If the comment was not there, then the semicolon would have been a valid termination of the instruction. Thus, the comment is assumed to begin at the `~`, continuing till the `;`. In this case, the `;` is added to the previous instruction , making it `A : value; ` . This is an example of an inline comment.
+
 # Blocks 
 
 A block is delimited by `{}` -s. Everything that is inside a pair of `{}`-s, is conceptually considered a single thing. 
@@ -79,3 +85,58 @@ In the LHS `Var name` can be considered a single thing, as everything left of a 
 *        Third Var : { multiline commands and instructions go here.... };
 
 Everything that is between the `{}` will be evaluated to a single object, and assigned to the `Third Var`.
+
+Nameless blocks are possible : 
+
+*         { 
+                ....
+          } ;
+
+This is a blind block. That is, the variables inside this block are actually sub-variables of an unnamed variable. However, because the unnamed variable does not expose a known reference (i.e. we dont the name/address to refer to) - we will never be able to access the sub-variables. 
+
+In the reverse side, if we did have a named block : 
+
+*         blockname : { 
+                ....
+          } ;
+
+Then all variable inside the block is sub-variable of `blockname` . That way every sub-variable, even dummy ones inside the block can be accessed using the `blockname'{sub-variable name}` syntax. So if a nameless function has ran in order to find the value of `blockname`, then the final state of every variable used by the function can be accessed by this syntax. Example : 
+
+
+*        blockname : { 
+             ...
+             a : 1;
+             b : 2 ;
+             c : a+b;
+         }
+
+
+Here, we can access `blockname'a`, `blockname'b`, and `blockname'c`. 
+
+A block in itself is considered either a single instruction, or part of a single instruction, regardless of the number of instructions inside the block.
+
+So : 
+
+*         VAR : { 
+                   instruction #1;
+                   instruction #2;
+                   instruction #3;
+                   instruction #4;
+                   instruction #5;
+                   instruction #6;
+                   instruction #7;
+                   instruction #8;
+          } ;
+
+is a single instruction. Adding, for example, an inline comment to this may look like this : 
+
+*         VAR : { 
+                   instruction #1;
+                   instruction #2;
+                   instruction #3;
+                   instruction #4;
+                   instruction #5;
+                   instruction #6;
+                   instruction #7;
+                   instruction #8;
+          } ~ HERE IS INLINE COMMENT ;
