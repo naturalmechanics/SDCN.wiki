@@ -26,17 +26,18 @@ Any valid utf-16 character can be used in variable name, including white space -
 
 * Symbols used for operators 
 * Symbols reserved for SDCN program control
+* Symbols used for additional definitions
 
 Certain combination for such variable names may create conflict. Such as, the combination (the "word") `TYPE` is reserved to access a variable type. Defining something as : 
 
 
 * `TYPE : "monkey" ; `
 
-will cause the entire definition of TYPE to be re-written during the programs lifetime, and things like : 
+will cause the entire definition of TYPE to be re-written during the programs lifetime. Now, if we later define a variable like : 
 
 *       r : 1;
 
-will cause error, if one wanted to find out the `TYPE` of `r` and expected to receive `NUMERICAL`.  
+and then try to find out the `TYPE` of `r`, expecting to receive `NUMERICAL`, we might find an error, as `TYPE` has been redefined.  
 
 To initialize with a value, the following is used : 
 
@@ -49,6 +50,7 @@ Complex variables such as mathematical objects, and objects will be described la
 Variable names are case sensitive. We have used variable names as upper case, but they don't have to be. 
 
 # Comments
+
 Comments are given by `~ COMMENT  {;};`. Anything between a `~` sign, and a `;` that is not between balanced number of `{}`, is a comment. 
 
 Hence : 
@@ -62,3 +64,18 @@ Also :
 *        ~ { EVERYTHING GOES HERE " {{{{" MORE STUFF } ;
 
 is a comment.
+
+# Blocks 
+
+A block is delimited by `{}` -s. Everything that is inside a pair of `{}`-s, is conceptually considered a single thing. 
+
+Thus, if we have a variable with white space in name, we can later access it as follows : 
+
+*        Var Name : value ;
+*        Other var : {Var name} ; 
+
+In the LHS `Var name` can be considered a single thing, as everything left of a `:` can be easily identified as a single object. However, in the next line, in the RHS of `:`, it may not be unambiguous. For this reason, we can encompass the entire variable name inside `{}` s. We can go further and do : 
+
+*        Third Var : { multiline commands and instructions go here.... };
+
+Everything that is between the `{}` will be evaluated to a single object, and assigned to the `Third Var`.
