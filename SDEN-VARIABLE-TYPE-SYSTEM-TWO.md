@@ -103,5 +103,26 @@ Mathematical Types and Complex Types let you explicitly set their types. For exa
 
 Then, if we use `set'TYPE : "MATHEMATICS - SET";`, the `type` of `set` will be `"MATHEMATICS - SET";` from here on. The `type` is set by `TYPE` keyword. 
 
-## Type Transience
+## Variables of Type
 
+We said that SDCN does not have an enforceable type system. However, sometimes it may be useful to define a variable as belonging to a particular type, which will automatically grant them a structure. For example, we have 
+
+*       Set : { 
+             elements : UNDEF;
+        };
+
+We see, that a set is made of elements. In case of a group, the structure may be even more elaborate. We might want to define : 
+
+*       S6 Group : { 
+             elements : UNDEF;
+             generators : [ 
+                  {Definition of generator 1}
+                  {Definition of generator 2}
+                          ]
+            inverse : some data;
+            composition : some definition; 
+        };
+
+etc. Now, notice, that the group elements are not defined, however we defined the generators. In a different example, both elements and generators may be undefined. But let's consider this example here. If we could use this as a template for other variables which should also be S6 groups, then we would not have to redefine `generators` every time. 
+
+This can be done using the `$` operator. 
