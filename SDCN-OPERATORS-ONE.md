@@ -152,3 +152,13 @@ Greater Than
 
 Lesser Than
 
+## Type commands 
+
+## && 
+
+Structure composition
+
+## $$
+
+Structure Slicing
+
