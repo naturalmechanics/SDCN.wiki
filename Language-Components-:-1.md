@@ -63,7 +63,7 @@ Certain blocks need to be enclosed. They have associated symbols.
  atomics
 3. `""` for strings
 4. `[]` for tensors
-5. `||` for minimal representables (see variable types and bootstrapping)
+5. `$$` for minimal representables (see variable types and bootstrapping)
 6. `~~` for comments 
 
 
@@ -132,7 +132,7 @@ Then again, a pointer to a suitable memory space to hold `a string` will be crea
 
 A comment is written as 
 
-*        ~ here goes comment 2368+×{{|`"""~
+*        ~ here goes comment 2368+×{{$`"""~
 
 Depending on the situation either of these can happen: 
 1. If the comment is between instruction, then the comment may be terminated with a `;`. Example:
