@@ -89,4 +89,4 @@ The following are built into SDCN.
 
 * `|` The Union or `OR` operator
 
-* ``` The `NOT` operator
+* `\`` The `NOT` operator
