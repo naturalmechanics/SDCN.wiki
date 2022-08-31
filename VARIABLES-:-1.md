@@ -71,12 +71,12 @@ Example :
 *        "My stuff.. äöñüfřßçńłæ 34643 +-÷^"
 
 
-Inside a verbatim, `|` acts as an escape.
+Inside a verbatim, `$` acts as an escape.
 
-`|"` is an escaped double quote.
-`||` is an escaped escape character.
+`$"` is an escaped double quote.
+`$` is an escaped escape character.
 
-A single `|` character inside a verbatim will cause failure. Any number of whitespace after the first `|` will cause an error. Inside a Verbatim, all other reserved words and symbols can appear freely and does not need escaping. Verbatims can contain line breaks at will unless conflicting with anything above.
+A single `$` character inside a verbatim will cause failure. Any number of whitespace after the first `$` will cause an error. Inside a Verbatim, all other reserved words and symbols can appear freely and does not need escaping. Verbatims can contain line breaks at will unless conflicting with anything above.
 
 Verbatims can contain new lines and other white spaces.
 
@@ -118,15 +118,15 @@ The words `TRUE` and `FALSE` are internally defined constant of Label Type. The 
 
 A Native Type is a collection of natively supported symbols. In a binary digital computer this will be bits.
 
-Native Types are delimited by `| |`.
+Native Types are delimited by `$$`.
 
 Example :
 
-*        |00100111|
+*        $00100111$
 
 In a ternary computer, it will be able to accept symbols responsible for the three ternary digits.
 
-However writing `|00112200|` in a binary computer would fail.
+However writing `$00112200$` in a binary computer would fail.
 
 The proper storage of such types is left to the compiler. If, for example, there are 9 bits, then properly distributing them to two bytes is the compiler's job.
 
@@ -411,7 +411,7 @@ This will set `LABEL`, a Verbatim string, as the content of `b`.
 
 This will set `NUMERIC` as the content of `b`.
 
-*         a: " dfgvdrhnfģhnśãāäčvbžñ |" fgvcd ";
+*         a: " dfgvdrhnfģhnśãāäčvbžñ $" fgvcd ";
           b: a'TYPE; 
 
 This will set `VERBATIM` as the content of `b`. 
@@ -426,7 +426,7 @@ This will set `TENSOR` as the content of `b`.
 
 This will set `COMPOSITE` as the content of `b`. 
 
-*         a: |0011100011100|;
+*         a: $0011100011100$;
           b: a'TYPE;
 
 This will set `NATIVE` as the CONTENT of `b`. 
@@ -528,7 +528,7 @@ This sets a value of `1` inside `b`. `NUMERIC`, `UNDEF`, `LABEL`, and `BOOLEAN` 
 
 This returns the count of minimal non-trivial `VERBATIM`-s inside the full `VERBATIM`. The minimal non-trivial `VERBATIM` is a single UTF-16 character. Therefore it sets the count of UTF-16 characters inside the `VERBATIM`. Double quotes are not included in the count. 
 
-*         a: |00110011|;
+*         a: $00110011$;
           b: a'SIZE;
 
 This, using the same reasoning as `VERBATIM`-s returns the number of `NATIVE` symbols in the chain. In this case, it is the count of `0`-s, and `1`-s. 
