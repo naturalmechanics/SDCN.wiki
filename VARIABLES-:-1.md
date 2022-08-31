@@ -1,0 +1,289 @@
+# 1. Variable names
+
+Any valid utf-16 character can be used in variable name, including white space - besides for these exceptions.
+
+1. Reserved symbols can't appear anywhere in variable name, unless used to create the name itself
+2. Reserved keywords can't be reused as variable names, but can be used inside it, unless preceded or succeeded with a Whitespace.
+
+A consequence is that `_` are not allowed inside variable names.
+
+Whitespace may be used in variable names. The only place where it is unambiguous is in the left hand side of the `:` . Everywhere else, variable names with whitespace should be enclosed within `{}`-s .
+
+Variable names are case sensitive. We have used variable names as upper case, but they don't have to be.
+
+# 2. Variable types
+
+It is not necessary to define a variable with its type. However a few basic types exist. 
+
+1. Label Type
+2. Numeric Type
+3. Verbatim Type
+4. Boolean Type
+5. Native Type
+6. Tensor Type
+7. Undef Type
+8. Composite Type
+
+## Label Type
+
+Every literal, boolean constant, operator,  reserved symbol, etc is represented internally by the JITC in a suitable manner. Asking the names or expressions of these might cause the JITC to print a string. But internally these are not strings, these are LABEL types.
+
+The default value of Label Type is an `UNDEF`. 
+
+## Numeric Type
+
+Any character string made of only decimal point (.), the negation operator, the plus sign and numbers is a numerical.
+
+Currently computers do not support complex numbers in the CPU machine code level.
+
+However, should a CPU exist that can support other numbers, such as complex numbers, quaternions, etc, then all symbols usable to represent such a system, not listed here, will count as numerical.
+
+This potentially breaks platform portability. The programmer is supposed to work with this consideration in mind.
+
+Examples :
+
+*             2.4663
+*        - 4673.668
+
+
+Currently, engineering notation, such as `24.642e5 = 24.642 × 10^5`, is not supported.
+
+Efficient storage (such as single precision or double precision) is done automatically by the JITC.
+
+To declare and initialize a variable, do :
+
+*        VARNAME : 235.79;
+
+or
+
+*        varname : - 3453;
+
+The white space around the `-` sign is ignored.
+
+The initial value (default value) is `0.0`.
+
+## Verbatim Type
+
+Any valid chain of UTF16 characters, including numerical, is a verbatim. Verbatims are enclosed by "".
+
+Example :
+
+*        "My stuff.. äöñüfřßçńłæ 34643 +-÷^"
+
+
+Inside a verbatim, `|` acts as an escape.
+
+`|"` is an escaped double quote.
+`||` is an escaped escape character.
+
+A single `|` character inside a verbatim will cause failure. Inside a Verbatim, reserved words and symbols can appear freely.
+
+Verbatims can contain new lines and other white spaces.
+
+So this is a valid verbatim :
+
+*          " first line 
+               Ğřeþñģsqýńķď§ 
+                        
+                       Last line"
+
+The white spaces are treated verbatim, and will not be compressed.
+
+A single character is also a verbatim. Example :
+
+*          var : "g";
+
+The best way of storing verbatims are left to the JITC.
+
+The default value is `""`, the empty string.
+
+## Boolean Type
+
+Boolean values are written in all caps.
+
+*          TRUE
+*          FALSE
+
+To declare and initialize a boolean, the following is used:
+
+*          VARNAME : TRUE;
+
+or
+
+*          VARNAME : FALSE;
+
+The words `TRUE` and `FALSE` are internally defined constant of Label Type. The default is `FALSE`. 
+
+## Native Type
+
+A Native Type is a collection of natively supported symbols. In a binary digital computer this will be bits.
+
+Native Types are delimited by `| |`.
+
+Example :
+
+*        |00100111|
+
+In a ternary computer, it will be able to accept symbols responsible for the three ternary digits.
+
+However writing `|00112200|` in a binary computer would fail.
+
+The proper storage of such types is left to the compiler. If, for example, there are 9 bits, then properly distributing them to two bytes is the compiler's job.
+
+## Tensor Types
+
+Every other type can be placed inside a tensor.
+
+A tensor is thus a collection of singleton values of other types, or other tensors.
+
+All elements in a tensor needs to be of the same type.
+
+Tensors are enclosed by `[]` and each singleton element is separated by a blank space. Additional whitespaces can be used, but will be compressed to single space.
+
+Example :
+
+*          booltensor : [TRUE 
+                 FALSE FALSE tab TRUE]; 
+
+Here, newline and tab and neighboring blank space will be compressed to a single blank space. So it is equivalent to :
+
+*          booltensor : [TRUE FALSE FALSE TRUE];
+
+
+A tensor can have multiple tensors as its singleton elements. Example :
+
+*          booltensor : [ 
+              [   
+                 [TRUE TRUE ] 
+                 [TRUE TRUE FALSE ]
+              ] 
+              [    
+                 [TRUE] 
+                 [TRUE TRUE FALSE FALSE]
+                 [FALSE TRUE]
+              ]
+          ] ;
+
+The tensors inside the parent tensor does not have to be of the same size.
+
+The default value is `[]` , the empty tensor.
+
+## Undef Type
+
+The `UNDEF` value, standing in for something undefined, is it's own type. Its default value is `UNDEF`.
+
+## Composite Type
+
+Variable can be used to express a collection of related values. That is expressed best with composition types.
+
+A composite Type assigns a block containing definitions of related values to a variable. 
+
+Example : 
+
+*          a : { 
+                 B : 1;
+                 C : { 
+                     X : 10;
+                     Y : 40;
+                     }; 
+             };
+
+
+The entire thing is conceptually the same as `a:some value; `. The part expressed by `some value` is a block containing further definitions. But all together, it is an instruction. Therefore, the syntax is `a: {};`
+
+Inside the first `{}`, further complex variables can exist. An example is `C`. There is no limit of nesting levels. Every definition inside the block (such as `B:1`) is in itself another instruction, and therefore need to be terminated by a `;`.
+
+### Accessing something inside a Complex Type
+
+Consider: 
+
+*         Person : { 
+              Name : "John Doe";
+          };
+
+If we want to know the Person's name, then we use the `'` (apostrophe) operator. 
+
+*         n : Person'Name ;
+
+will set `n` to `"John Doe"`, the double quotes standing for Verbatim. 
+
+### Accessing something inside a Complex Type
+
+To set a value inside a complex type, we use a similar syntax.
+
+*         Person'Name : "Max MustermannÄÖÜ;
+
+This is equivalent to setting the variable as : 
+
+
+*         Person : { 
+              Name : "Max MustermannÄÖÜ";
+          };
+
+## Variable scope and Garbage Collection 
+
+A variable is only directly accessible outside a block, if the block is assigned to a label type. That is, if we had : 
+
+*         { 
+              Name : "John Doe";
+          };
+
+Notice, the block is an instruction, and thus needs to be delimited by a `;`. Then there is no way to access `Name` outside the parentheses. Everything inside the parentheses is destroyed once the program has moved past the closing parenthesis. 
+
+However, the reverse is not true. If we had defined: 
+
+*         a : 20;
+          { 
+              Name : "John Doe";
+          };
+
+Then, we can access `a` within the block delimited by `{}`. So, we could do: 
+
+*         a : 20;
+          { 
+              Name : "John Doe";
+              Age  : a;
+          };
+
+This would be valid. If the block was assigned to a name, that would work too. So,
+
+*         a : 20;
+          Person : { 
+              Name : "John Doe";
+              Age  : a;
+          };
+
+is also valid.
+
+
+Going back to the discussion of scope, only by assigning the block to a literal can we access what is inside, and keep them alive. But sometimes we may not want to keep everything alive.
+
+Consider : 
+
+
+*         a : 20;
+          Person : { 
+              a : 10;
+              b : 20;
+              Name : "John Doe";
+              AGE : (a+b);
+          };
+
+In this case, `a` and `b` inside `Person` take some memory. However after the control has gone past the closing parenthesis, we will probably not need `a` and `b`. So we need something to destroy `a` and `b`. 
+
+So we do: 
+
+*         a : 20;
+          Person : { 
+                TEMPSCOPE: {
+                   a : 10;
+                   b : 20;
+                };
+              Name : "John Doe";
+              AGE : (a+b);
+          };
+
+`TELESCOPE` is an internally defined dummy variable and a reserved keyword. Everything that is defined inside `TEMPSCOPE` is, as an exception, available immediately outside the block of `TEMPSCOPE`. However, if the parent scope of `TEMPSCOPE` , or the document is existed, then everything that is inside `TEMPSCOPE` is deleted. In this example, the parent scope is `Person`, and existing it deletes `a` and `b`. 
+
+Notice that inside `Person` we called `a` and `b` directly. If a variable (for example `a`) is in `TEMPSCOPE` then we dont need to prefix it with `TEMPSCOPE`. So, we don't need to write `(TEMPSCOPE'a + TEMPSCOPE'b)`. `(a+b)` is sufficient. 
+
