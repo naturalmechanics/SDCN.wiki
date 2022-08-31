@@ -220,7 +220,7 @@ This is equivalent to setting the variable as :
               Name : "Max MustermannÄÖÜ";
           };
 
-## Variable scope and Garbage Collection 
+# 3. Variable scope and Garbage Collection 
 
 A variable is only directly accessible outside a block, if the block is assigned to a label type. That is, if we had : 
 
@@ -287,3 +287,80 @@ So we do:
 
 Notice that inside `Person` we called `a` and `b` directly. If a variable (for example `a`) is in `TEMPSCOPE` then we dont need to prefix it with `TEMPSCOPE`. So, we don't need to write `(TEMPSCOPE'a + TEMPSCOPE'b)`. `(a+b)` is sufficient. 
 
+# 4. Variable definition order and redefinition
+
+For variables with unique names, the order of definition is not material.
+
+*           a : b;
+            ~ more definitions.... ~; 
+            b : 10;
+
+is a valid construction. This will set `a` to `10`. 
+
+If the same variable is defined multiple times, then only the final definition up to the point, or if not yet defined, then the first definition after the point matters. 
+
+So, consider: 
+
+*         a : 1;
+          a : 2; 
+          a : 3;
+          a : 4; 
+          b : a;
+
+sets `b` to `4`. This takes the final definition of `a`, up to the point `a` was referred to, in the line `b : a;`. The final value of `a` is also `4`.
+
+*         b : a;
+          a : 1;
+          a : 2; 
+          a : 3;
+          a : 4; 
+
+sets `b` to `1`. At the point `a` was referred to, in the line `b : a;`, `a` was not defined. So, the first definition of `a` after that, equating to `1`, is taken. Again, final value of `a` is `4`. 
+
+*         a : 1;
+          a : 2; 
+          b : a;
+          a : 3;
+          a : 4; 
+
+
+At the point `a` was referred to, in the line `b : a;`, `a` was already defined, and after the line more redefinitions follow.
+
+But the last definition up to the point of reference is taken. This sets `b` to `2`. Once more, final value of `a` is `4`. 
+
+If the redefinition was inside a complex variable, then upon exiting, the final value is the last definition before the complex variable. 
+
+
+Example: 
+
+*           a : 10;
+            a : 20; 
+            b : {
+               c : a ;
+               
+               ~ here a has not yet been defined in this scope. The value of a is thus the last definition at any parent/ grandparent/great grandparent/.... scope. In this case it's 20. ~;
+            
+            a : 30; 
+            
+            ~ a is redefined ~ ;
+
+            d : a; 
+            
+            ~ d is now 30~; 
+            
+            };
+            
+            ~ scope of b exited. a is again 20 ~;
+
+
+# 5. Blank Spaces
+
+The blank spaces around `:` are optional. They can be a string of whitespaces of any length as well, and can include blankspace,  tabs, newlines, carriage returns, etc. 
+
+Same logic applies to semicolons, `{}` parentheses, and `()` brackets etc.
+
+# 6. Minimal set of Built in functions relating to variables. 
+
+The following definitions apply to all variables.
+
+## 6.1 TYPE 
