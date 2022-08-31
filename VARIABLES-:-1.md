@@ -76,7 +76,7 @@ Inside a verbatim, `|` acts as an escape.
 `|"` is an escaped double quote.
 `||` is an escaped escape character.
 
-A single `|` character inside a verbatim will cause failure. Inside a Verbatim, reserved words and symbols can appear freely.
+A single `|` character inside a verbatim will cause failure. Any number of whitespace after the first `|` will cause an error. Inside a Verbatim, all other reserved words and symbols can appear freely and does not need escaping. Verbatims can contain line breaks at will unless conflicting with anything above.
 
 Verbatims can contain new lines and other white spaces.
 
@@ -191,9 +191,9 @@ Example :
 
 The entire thing is conceptually the same as `a:some value; `. The part expressed by `some value` is a block containing further definitions. But all together, it is an instruction. Therefore, the syntax is `a: {};`
 
-Inside the first `{}`, further complex variables can exist. An example is `C`. There is no limit of nesting levels. Every definition inside the block (such as `B:1`) is in itself another instruction, and therefore need to be terminated by a `;`.
+Inside the first `{}`, further composite variables can exist. An example is `C`. There is no limit of nesting levels. Every definition inside the block (such as `B:1`) is in itself another instruction, and therefore need to be terminated by a `;`.
 
-### Accessing something inside a Complex Type
+### Accessing something inside a Composite Type
 
 Consider: 
 
@@ -207,9 +207,9 @@ If we want to know the Person's name, then we use the `'` (apostrophe) operator.
 
 will set `n` to `"John Doe"`, the double quotes standing for Verbatim. 
 
-### Accessing something inside a Complex Type
+### Accessing something inside a Composite Type
 
-To set a value inside a complex type, we use a similar syntax.
+To set a value inside a composite type, we use a similar syntax.
 
 *         Person'Name : "Max MustermannÄÖÜ;
 
@@ -328,7 +328,7 @@ At the point `a` was referred to, in the line `b : a;`, `a` was already defined,
 
 But the last definition up to the point of reference is taken. This sets `b` to `2`. Once more, final value of `a` is `4`. 
 
-If the redefinition was inside a complex variable, then upon exiting, the final value is the last definition before the complex variable. 
+If the redefinition was inside a composite variable, then upon exiting, the final value is the last definition before the composite variable. 
 
 
 Example: 
@@ -364,3 +364,53 @@ Same logic applies to semicolons, `{}` parentheses, and `()` brackets etc.
 The following definitions apply to all variables.
 
 ## 6.1 TYPE 
+
+All the variables have a type. 
+
+## Accessing the Type of variable.
+
+The type of variables is accessed by the apostrophe syntax. Examples are: 
+
+*         a: TRUE;
+          b: a'TYPE;
+
+Note the upper case. This will set `BOOLEAN` , a verbatim string, as the content of `b`.
+
+*         a;
+          b: a'TYPE;
+
+This will set `LABEL`, a Verbatim string, as the content of `b`. 
+
+*         a: - 56808.34;
+          b: a'TYPE; 
+
+This will set `NUMERIC` as the content of `b`.
+
+*         a: " dfgvdrhnfģhnśãāäčvbžñ |" fgvcd ";
+          b: a'TYPE; 
+
+This will set `VERBATIM` as the content of `b`. 
+
+*         a: [4 7 2 8 1] ;
+          b: a'TYPE; 
+
+This will set `TENSOR` as the content of `b`. 
+
+*         a: { b: 10; c : "some stuff";};
+          b: a'TYPE;
+
+This will set `COMPOSITE` as the content of `b`. 
+
+*         a: UNDEF;
+          b: a'TYPE; 
+
+This will set `UNDEF` as the CONTENT of `b`. 
+
+## `UNDEF` vs `LABEL`
+
+It appears, that at the initialization, `a;` the type is `UNDEF`. But in reality, it is not explicitly assigned as undefined.  At this stage, a dummy, undefined pointer  is associated with it, which may be platform dependent. So it may not pass a systematic `UNDEF` check. So it returns `LABEL`. 
+
+## Forcing storage
+
+
+
