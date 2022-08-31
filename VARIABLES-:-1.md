@@ -352,6 +352,31 @@ Example:
             
             ~ scope of b exited. a is again 20 ~;
 
+If `a:30; ` was in `TEMPSCOPE` (i.e. ` TEMPSCOPE : { a:30;};` ), then the effect would have been the same. `d` will still be `30`. That is: 
+
+
+*           a : 10;
+            a : 20; 
+            b : {
+               c : a ;
+               
+               ~ here a has not yet been defined in this scope. The value of a is thus the last definition at any parent/ grandparent/great grandparent/.... scope. In this case it's 20. ~;
+            
+            TEMPSCOPE : { 
+                  a : 30; 
+            
+                  ~ a is redefined ~ ;
+            };
+            
+            d : a; 
+            
+            ~ d is now 30~; 
+            
+            };
+            
+            ~ scope of b exited. a is again 20 . Although the a inside b is destroyed,it does not affect a outside b. ~;
+
+                       
 
 # 5. Blank Spaces
 
@@ -367,7 +392,7 @@ The following definitions apply to all variables.
 
 All the variables have a type. 
 
-## Accessing the Type of variable.
+### Accessing the Type of variable.
 
 The type of variables is accessed by the apostrophe syntax. Examples are: 
 
@@ -401,6 +426,11 @@ This will set `TENSOR` as the content of `b`.
 
 This will set `COMPOSITE` as the content of `b`. 
 
+*         a: |0011100011100|;
+          b: a'TYPE;
+
+This will set `NATIVE` as the CONTENT of `b`. 
+
 *         a: UNDEF;
           b: a'TYPE; 
 
@@ -410,7 +440,77 @@ This will set `UNDEF` as the CONTENT of `b`.
 
 It appears, that at the initialization, `a;` the type is `UNDEF`. But in reality, it is not explicitly assigned as undefined.  At this stage, a dummy, undefined pointer  is associated with it, which may be platform dependent. So it may not pass a systematic `UNDEF` check. So it returns `LABEL`. 
 
-## Forcing storage
+
+Also, if we check the type of a variable holding a type, it will be a `LABEL`. That is: 
+
+
+*          a: 34631;
+           b: a'TYPE;
+           c: b'TYPE;
+
+This will set `LABEL` as the CONTENT of `c`, even though `b` contains `NUMERIC`, which is represented as a `VERBATIM`. 
+
+### Defining a Type
+
+Composite types return `COMPOSITE` when checking for type. But sometimes it may be desirable to receive a different answer. Example: 
+
+*          worker : { 
+              name : "John Doe";
+              age  : 20;
+           }; 
+           b : worker'TYPE;
+
+This will set `COMPOSITE` as the CONTENT of `b`. But we may want some who to signify, that a `worker` is a `person`. For this we can force the following. 
+
+*          worker : { 
+              name : "John Doe";
+              age  : 20;
+              TYPE : {
+                    VERBATIM : "Person";
+               };
+           }; 
+           b : worker'TYPE;
+
+This will set `Person` as the CONTENT of `b`.
+
+This is the only place where keywords like `TYPE` and `VERBATIM` is allowed as variable name on the left side of the `:`. 
+
+It is also possible to force the type of other basic types. So for example, we can write : 
+
+*           a: 19;
+            a'TYPE'VERBATIM : "Prime Integer";
+
+Here the `:` syntax is slightly different than the `COMPOSITE`. We cant use the parentheses syntax, because it is not a `COMPOSITE`. So we use the apostrophe symbol directly. 
+
+Types can be redefined : 
+
+*           a: 19;
+            a'TYPE'VERBATIM : "Prime";
+            a'TYPE'VERBATIM : "Integer";
+
+Here the type is redefined. The same rules as the variable redefinition and precedence applies here. 
+
+We can also use the direct apostrophe syntax for `COMPOSITE`-s. Example: 
+
+*          worker : { 
+              name : "John Doe";
+              age  : 20;
+           }; 
+           worker'TYPE'VERBATIM : "Person";
+
+This is the same as the other example above where type was defined inside the worker.
+
+TYPES can't be defined inside a `TEMPSCOPE`. If defined inside a `TEMPSCOPE` it will generate an undefined behavior.      
+
+### Type initialization and default values
+
+While types aren't necessary, it is possible to force a variable to start with a type. Example: 
+
+*           a: NUMERIC'DEFAULT;
+
+Default values can be accessed using the apostrophe-`DEFAULT` construct. In the example above a pointer of numeric type is created. The exacts may depend on the platform. 
+
+Assigning defaults of `COMPOSITE`-s will be discussed later. 
 
 
 
