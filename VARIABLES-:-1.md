@@ -13,7 +13,7 @@ Variable names are case sensitive. We have used variable names as upper case, bu
 
 # 2. Variable types
 
-It is not necessary to define a variable with its type. However a few basic types exist. 
+It is not necessary to define a variable with its type. However a few basic primitive types exist. 
 
 1. Label Type
 2. Numeric Type
@@ -514,3 +514,40 @@ Assigning defaults of `COMPOSITE`-s will be discussed later.
 
 
 
+## 6.2 Size
+
+This can't be redefined. This definition applies to every primitive types. 
+
+*          a: 10; 
+           b: a'SIZE ;
+
+This sets a value of `1` inside `b`. `NUMERIC`, `UNDEF`, `LABEL`, and `BOOLEAN` returns `1` as size.
+
+*          a: "23589hk468 ďģýwęëã ñ45÷÷×";
+           b: a'SIZE;
+
+This returns the count of minimal non-trivial `VERBATIM`-s inside the full `VERBATIM`. The minimal non-trivial `VERBATIM` is a single UTF-16 character. Therefore it sets the count of UTF-16 characters inside the `VERBATIM`. Double quotes are not included in the count. 
+
+*         a: |00110011|;
+          b: a'SIZE;
+
+This, using the same reasoning as `VERBATIM`-s returns the number of `NATIVE` symbols in the chain. In this case, it is the count of `0`-s, and `1`-s. 
+
+*         a : [ [1] [1 2] 9 [[1 2] [3 4 5]] ] ;
+          b : a'SIZE; 
+
+This returns a `TENSOR`. The final output,that is set inside `b` is: 
+
+*         [4 [1] [2] 1 [2 [2] [3]]]
+
+The first 4 indicates that the `TENSOR` has 4 children . The first one is a `TENSOR` in itself, and has 1 element. Next one is another `TENSOR` with 2 elements. Then a single `1`, indicating a `NUMERIC`, a `BOOLEAN` or an `UNDEF` or even a `LABEL` type. Then we get another `TENSOR`. Using the same logic, this is a `TENSOR` with 2 children, a `TENSOR` with 2 elements and another with 3.
+
+Size of `COMPOSITE`-s will be discussed later.
+
+## MEMSPAN
+
+This describes the memory layout of a variable. Will also be discussed later.
+
+## STORAGE
+
+It is possible to access and dictate the method used to store a variable in memory. This will also be discussed later. 
