@@ -97,7 +97,7 @@ Instructions must be terminated with a `;`.  All atomics must be embedded in an 
 
 ## Variables 
 
-A variable is created when a literal 8s created. 
+A variable is created when a literal is created. 
 
 *         somevar;
 
