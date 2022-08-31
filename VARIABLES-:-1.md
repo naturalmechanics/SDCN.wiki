@@ -436,7 +436,7 @@ This will set `NATIVE` as the CONTENT of `b`.
 
 This will set `UNDEF` as the CONTENT of `b`. 
 
-## `UNDEF` vs `LABEL`
+### `UNDEF` vs `LABEL`
 
 It appears, that at the initialization, `a;` the type is `UNDEF`. But in reality, it is not explicitly assigned as undefined.  At this stage, a dummy, undefined pointer  is associated with it, which may be platform dependent. So it may not pass a systematic `UNDEF` check. So it returns `LABEL`. 
 
