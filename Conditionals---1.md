@@ -85,5 +85,8 @@ It might be the case, that we want to  compose a result out of multiple `BOOLEAN
 
 The following are built into SDCN.
 
-* `\` The Intersection or `AND` operator
+* `&` The Intersection or `AND` operator
 
+* `|` The Union or `OR` operator
+
+* ``` The `NOT` operator
