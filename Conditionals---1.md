@@ -77,6 +77,10 @@ This will return `TRUE` if and only if, the value of `a` is unambiguously lesser
 
 ### Relational Rules
 
+* Composition
+
+It is possible to compose the relations to form new relations. 
+
 ## 3.2 Boolean Algebra 
 
 It might be the case, that we want to  compose a result out of multiple `BOOLEAN` values. Boolean operators are used here.
