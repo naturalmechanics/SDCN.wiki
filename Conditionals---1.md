@@ -21,7 +21,7 @@ The syntax is :
 
 We said, that INSTRUCTIONS are `;` always executed.  But here we have some INSTRUCTIONS that are conditionally executed. The point is, in there own write, the an act as context free INSTRUCTIONS. So call them INSTRUCTIONS anyways. 
 
-The `?` symbol signifies that the atomic following it, from the opening parentheses immediately following the symbol (whitespaces optional and only limited by computer memory needed to read and process them) up to the mathing closing parentheses and semicolon, is a conditional. This atomic is called a conditional block.
+The `?` symbol signifies that the atomic following it, from the opening parentheses immediately following the symbol (whitespaces optional and only limited by computer memory needed to read and process them) up to the matching closing parentheses and semicolon, is a conditional. This atomic is called a conditional block.
 
 The JITC will first evaluate the first atomic, given by `FIRST CONDITION`. If this evaluates to `TRUE`, then the instructions in the immediately following block will be executed. Then the control jumps to to the end of the conditional block. If there are two atomics without conditions, then it executes the last one, which stands for code to execute always. 
 
@@ -55,7 +55,7 @@ Relational Algebra is the result of certain  operators applied on operands.
 
 ### Relational Operators
 
-We consider the following relational operators, built into SDCN.
+We consider the following relational operators, built into SDCN. These are all order relations.
 
 * `=` : The Equality Operator. 
 
@@ -79,7 +79,33 @@ This will return `TRUE` if and only if, the value of `a` is unambiguously lesser
 
 * Composition
 
-It is possible to compose the relations to form new relations. 
+It is possible to compose the relations to form new relations. The combination rules are given by operators of boolean algebra. 
+
+*      `>||=` The greater than or equal operator 
+
+This actually implies an `xor` relation. `a >||= b` implies that either `a >b` or `a=b` but not both at the same time. 
+
+However, we might encounter sets of specific structures where either `a >b` or `a=b` or both at the same time can be true. We can represent that as `a>|=b`. These things we will discuss in operator composition. Now, let's only consider relations as mathematical objects.
+
+Generally, we take a set of relations. Relations are normally defined as order on an one dimensional manifold. If you can write `a < b < c` then these things can be ordered as `a,b,c` on a line. But they dont have to be on a line. 
+
+There are structures like posets, where we can have `a < b < c` but they will not be on a line, and there will be no relation defined between `a` and `c`. 
+
+But, let there be a set `R` of relations, and a set `S` of statements. Let there be a set `A` of operators. Then we want 
+
+*       for each `r_i` , `r_j` in `R` , for each `a` in A , `r_i a r_j` in `R`. 
+
+
+So if we could define a symbol and a definition for `r_i`, `r_j`, and `a` then the definition of `r_i a r_j` will be defined implicitly too and `r_i a r_j` will be an implicit member of `R`
+
+We define the following built in members in `A`. 
+
+*        The convolution operator 
+*        The inverse of convolution operator 
+*        The involution operator 
+*        The inverse of involution operator
+
+
 
 ## 3.2 Boolean Algebra 
 
