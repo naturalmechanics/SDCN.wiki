@@ -219,7 +219,7 @@ Assume variables  :
 A merging could look like : 
 
 *          v3 : && v1 v2 {  && v1'a v2'b { some function with inputs v1'a'a2 and v2'a'a3  ;} ;} ;
-
+TODO : MAY BE REPLACE `{  && v1'a v2'b` with `{ a var: && v1'a v2'b`
 
 In this case, `some function` will take two inputs and return one output. The inputs, in order, will be `v1'a'a2` and `v2'a'a3`. This will result in : 
 
