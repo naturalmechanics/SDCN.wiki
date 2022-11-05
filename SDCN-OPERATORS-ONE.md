@@ -94,7 +94,7 @@ Applying on a tensor, it adds the new objects along the final axis. Size is disr
 
 This is the slice operator. This returns a subset of a chain or a tensor. The first element is at index `0`.
 
-On chains, `CHAINVAR $ {index}` will return the element in space.  Example : `|0011|` $ {2} = 1`.
+On chains, `CHAINVAR $ {index}` will return the element in space.  Example : `|0011| $ {2} = 1`.
 
 On chains, `CHAINVAR $ {start .. end}` will return the subchain between start and end. Example `"abcdefgh" $ {2..4} = "cde"`.
 
