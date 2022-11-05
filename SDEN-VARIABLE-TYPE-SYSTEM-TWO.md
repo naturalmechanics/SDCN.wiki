@@ -182,7 +182,7 @@ So :
             inverse : some data;
             composition : some definition; 
         };
-        VAR1 :  && set {S6 Group} {elements : function of {set'elements} {S6 Group}'components}; };
+        VAR1 :  && set {S6 Group} {elements : function of {set'elements} {{S6 Group}'components}; };
 
 will now merge `{set'elements}` and `{{S6 Group}'components} `, respecting the `UNDEF`-s using the funtion. We will refer to this result as `r`. `r` is set to sub-variable `elements` of `var1`. 
 
