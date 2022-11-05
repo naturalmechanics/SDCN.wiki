@@ -55,7 +55,7 @@ Comments are given by `~ COMMENT  {;};`. Anything between a `~` sign, and a `;` 
 
 Hence : 
 
-*        ~ comment comment {comment does not stop here ; {{ nor "{" here; }} } but at the net semicolon ; ` 
+*        ~ comment comment {comment does not stop here ; {{ nor "{" here; }} } but at the net semicolon ;  
 
 is a comment. The first semicolon occurs after a open `{`, so it is not the end of the comment. The second semicolon occurs after two more (so 3 in total) open `{` -s . A further open `{` is enclosed in `""` -s. So It is not considered a open `{`. The third semicolon is preceded by three close `}`-s. So this semicolon will designate the end of a comment. 
 
