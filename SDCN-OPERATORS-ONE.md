@@ -136,9 +136,9 @@ Logical OR
 
 Logical NOT
 
-### 
+### \ 
 
-\ Logical AND
+Logical AND
 
 ## Comparison or Relational operators 
 
