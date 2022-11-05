@@ -140,19 +140,67 @@ Logical NOT
 
 \ Logical AND
 
-## Comparison operators 
+## Comparison or Relational operators 
 
-### =
+### `=` : The Equality Operator. 
 
-Equals
+This is applied as `a = b`. Whitespaces on both sides of the `=` sign are arbitrary and subject only to hardware limitations. 
 
-### >
+This will return `TRUE` if and only if, the values are equal. The rules of deciding equality follows. Otherwise, it returns `FALSE`.
 
-Greater Than
+### `>` : The Greater-Than Operator. 
 
-### <
+This is applied as `a > b`. Whitespaces on both sides of the `>` sign are arbitrary and subject only to hardware limitations. 
 
-Lesser Than
+This will return `TRUE` if and only if, the value of `a` is unambiguously greater than the value of `b`. The rules of deciding greater-than nature, and resolving ambiguity follows. Otherwise, it returns `FALSE`.
+
+
+### `<` : The Lesser-Than Operator. 
+
+This is applied as `a < b`. Whitespaces on both sides of the `<` sign are arbitrary and subject only to hardware limitations. 
+
+This will return `TRUE` if and only if, the value of `a` is unambiguously lesser than the value of `b`. The rules of deciding lesser-than nature, and resolving ambiguity follows. Otherwise, it returns `FALSE`.
+
+
+### Relational Algebra and Rules
+
+All relational operators ultimately investigate membership of a set. 
+
+Let `a \in A, b \in B, r \in R`. Let `r` be a relation, then `a r b` is basically a test to see whether `(a,b) \in R` or not. `(a,b)` is an ordered pair, and `R` is a set that contains various ordered pairs `(a_prime, b_prime)` such that `a_prime \in A, b_prime \in B`. Therefore, a relation will ultimately evaluate to true or false, elements of boolean nature, upon which a boolean algebra may be applied.
+
+ 
+* Composition
+
+It is possible to combine relations to form new relations. 
+
+
+> > > > It is possible to compose the relations to form new relations. The combination rules are given by operators of boolean algebra. 
+
+> > > > *      `>\\=` The greater than or equal operator 
+
+> > > > This actually implies an `xor` relation. `a >\\= b` implies that either `a >b` or `a=b` but not both at the same time. 
+
+> > > > However, we might encounter sets of specific structures where either `a >b` or `a=b` or both at the same time can be true. We can represent that as `a>\=b`. These things we will discuss in operator composition. Now, let's only consider relations as mathematical objects.
+
+> > > > Generally, we take a set of relations. Relations are normally defined as order on an one dimensional manifold. If you can write `a < b < c` then these things can be ordered as `a,b,c` on a line. But they dont have to be on a line. 
+
+> > > > There are structures like posets, where we can have `a < b < c` but they will not be on a line, and there will be no relation defined between `a` and `c`. 
+
+> > > > But, let there be a set `R` of relations, and a set `S` of statements. Let there be a set `A` of operators. Then we want 
+
+> > > > *       for each `r_i` , `r_j` in `R` , for each `a` in A , `r_i a r_j` in `R`. 
+
+
+> > > > So if we could define a symbol and a definition for `r_i`, `r_j`, and `a` then the definition of `r_i a r_j` will be defined implicitly too and `r_i a r_j` will be an implicit member of `R`
+
+> > > > We define the following built in members in `A`. 
+
+> > > > *        The convolution operator 
+> > > > *        The inverse of convolution operator 
+> > > > *        The involution operator 
+> > > > *        The inverse of involution operator
+
+
 
 ## Type commands 
 
