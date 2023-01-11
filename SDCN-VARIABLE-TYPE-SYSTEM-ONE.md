@@ -5,14 +5,16 @@ SDCN variables aren't explicitly typed. There is a type inference system.
 
 The following Types are available. 
 
-## BOOLEAN 
+## Logical
 
-Boolean values are written in all caps. 
+Logical types represents the elements of logic. In a binary computer, this is  equivalent to boolean.
+
+Boolean or logical values are written in all caps. 
 
 * `TRUE`
 * `FALSE`
 
-To declare and initialize a boolean, the following is used:
+To declare and initialize a logical, the following is used:
 
 * `VARNAME : TRUE; `
 
@@ -20,6 +22,11 @@ or
 
 * `VARNAME : FALSE; `
 
+In case of a ternary computer, it is assumed, that suitable words would be found for the three logic levels. For example, `-1` logic could be `FALSE`, `+1` could be `TRUE` and `0` could be `UNDEF`. If `UNDEF` is implemented in a binary computer, then it is considered an emulation of a trinary logic with 
+
+* `-1 = FALSE`
+* ` 0 = UNDEF`
+* `+1 = TRUE `
 
 ## Numerical 
 
@@ -146,7 +153,7 @@ Returns the type of a variable.
 
 The returns are : 
 
-1. `BOOLEAN` for boolean
+1. `LOGICAL` for logical
 2. `NUMERICAL` for numerical 
 3. `NATIVE` for native minimal array
 4. `VERBATIM` for verbatim
@@ -166,7 +173,7 @@ For native minimal arrays, it returns the set of symbols allowed. For example, f
 
 Returns the default value for each type.
 
-* For `BOOLEAN` it's `FALSE` 
+* For `LOGICAL` it's `FALSE` 
 * For `NUMERICAL` it's `0.0`
 * For `VERBATIM` it's `""` or empty string
 * For `NATIVE MINIMAL CHAIN` it's the lowest value digit. For example, in binary, it's 0. In balanced ternary, it's the symbol for -1.
